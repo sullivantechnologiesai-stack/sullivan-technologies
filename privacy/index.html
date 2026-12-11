@@ -84,17 +84,18 @@ h1,h2,h3{font-weight:650;line-height:1.2;letter-spacing:-0.2px;color:var(--text)
     <h1>Privacy Policy: Sullivan Tech Daily Briefing</h1>
     <p>Operator: Christopher Sullivan, doing business as Sullivan Technologies (sole proprietorship), Kitsap County, Washington, USA.</p>
     <p>Contact: sullivantechnologiesai@gmail.com</p>
-    <p>Last updated: December 10, 2026</p>
+    <p>Last updated: December 11, 2026</p>
     <h2>1. What this is</h2>
-    <p>"Sullivan Tech Daily Briefing" (the "App") is a private tool that the operator is building for the operator's own use. Once running, it is designed to build a short plain-text summary of the operator's own email and calendar once a day. It is not offered to the public, is not distributed to anyone else, and has no customer accounts. The only Google accounts it is intended to read are accounts owned by the operator.</p>
-    <p>This policy describes how the App is designed to access, use, store, share and delete Google user data. It does not cover the website's contact form (Section 11).</p>
+    <p>"Sullivan Tech Daily Briefing" (the "App") is a private tool that the operator is building for the operator's own use. Once running, it is designed to build a short plain-text summary of the operator's own email and calendar once a day. It is not offered to the public, is not distributed to anyone else, and has no customer accounts. The only accounts it is intended to read are two Google accounts and one personal Microsoft (Outlook) account, all owned by the operator.</p>
+    <p>This policy describes how the App is designed to access, use, store, share and delete Google and Microsoft user data. It does not cover the website's contact form (Section 11).</p>
     <h2>2. Current status</h2>
-    <p>As of the "Last updated" date, the App is <strong>not yet operational</strong>. The operator has given the App initial authorization to use read-only Gmail and Google Calendar access for two Google accounts that the operator owns. The App has not yet read any email or calendar content from those accounts and is not running on a schedule.</p>
-    <p>During that initial authorization, the App asked Google for the signed-in account's email address to confirm it was the intended account. The address was compared in memory with a stored one-way fingerprint (a hash) and was not saved by the App. Google also issued OAuth access and refresh tokens, which are stored as described in Section 5.</p>
-    <p>Before the App is put into daily use, the operator will run test runs on these two accounts. A test run reads the same limited email and calendar information described in Section 3, for the operator's own use only, and is subject to the same limits on processing, storage and sharing described in this policy.</p>
+    <p>As of the "Last updated" date, the App is <strong>not yet operational</strong>. The operator has given the App initial authorization to use read-only Gmail and Google Calendar access for two Google accounts, and read-only Outlook mail and calendar access for one personal Microsoft account, all owned by the operator. The App is not running on a schedule.</p>
+    <p>The operator has run the App once on the two Google accounts as a test on the operator's own computer. It read the limited email and calendar information described in Section 3 and displayed the summary on that computer only; the summary was not sent to any messaging service. The App has not yet read any email or calendar content from the Microsoft account.</p>
+    <p>During the initial authorizations, the App confirmed that each signed-in account was the intended one. For Google, it asked Google for the account's email address. For Microsoft, it used the account name that the Microsoft sign-in library returned. In both cases the App compared the value in memory with a stored one-way fingerprint (a hash) and did not separately save the address or account name for identity verification. The Microsoft sign-in library may, however, keep account information in its own credential cache, described in Section 5. Google and Microsoft also issued OAuth access and refresh tokens, which are stored as described in Section 5.</p>
+    <p>Before the App is put into daily use, the operator will run further test runs on these three accounts. A test run reads the same limited email and calendar information described in Section 3, for the operator's own use only, and is subject to the same limits on processing, storage and sharing described in this policy.</p>
     <p>This policy describes the intended design. Some parts, including the code that sends the summary to Telegram and the way the App is scheduled and run, have not been built or verified yet. The operator will check how the finished App stores and delivers its output and will update this policy if the facts differ from what is written here.</p>
-    <p>The App requests read-only access. It does not send, delete or change email or calendar data. Any future ability to create or change calendar events would be a separate feature that needs a new Google permission, fresh consent, and an updated version of this policy before it is used.</p>
-    <h2>3. Google data the App accesses</h2>
+    <p>The App requests read-only access. It does not send, delete or change email or calendar data. Any future ability to create or change calendar events would be a separate feature that needs a new Google or Microsoft permission, fresh consent, and an updated version of this policy before it is used.</p>
+    <h2>3. Google and Microsoft data the App accesses</h2>
     <p>The App requests exactly two read-only Google permissions:</p>
     <ul>
     <li><code>https://www.googleapis.com/auth/gmail.readonly</code></li>
@@ -103,18 +104,31 @@ h1,h2,h3{font-weight:650;line-height:1.2;letter-spacing:-0.2px;color:var(--text)
     <p><strong>Gmail.</strong> Once a day the App looks at Inbox messages from about the last 24 hours (not spam or trash). For each message it requests the sender, subject, read or unread status, received time and Gmail's short text preview (the "snippet"). It does not request full message bodies or attachments.</p>
     <p><strong>Calendar.</strong> The App reads today's events on each authorized account's primary calendar: title, start and end time, whether it is an all-day event, and location. Google may return additional details with an event (for example attendees or descriptions); the App does not use or keep them.</p>
     <p>The <code>gmail.readonly</code> permission is broader than what the App does. Google's permission technically allows reading any message; the limits above are enforced by the App's own code, not by Google. The operator chose this permission because Google's narrower metadata-only permission cannot filter messages by time.</p>
+    <p><strong>Microsoft (Outlook).</strong> For one personal Microsoft account, the App requests these delegated Microsoft Graph permissions, all read-only:</p>
+    <ul>
+    <li><code>Mail.Read</code></li>
+    <li><code>Calendars.Read</code></li>
+    <li><code>User.Read</code></li>
+    <li><code>offline_access</code> (lets the App renew its sign-in without asking again)</li>
+    </ul>
+    <p>The Microsoft sign-in also uses the standard sign-in permissions (openid and profile), which identify the signed-in account and do not give access to mail or calendar. The App requests no permission to send, change or delete anything.</p>
+    <p><strong>Outlook mail.</strong> Once a day the App looks at Inbox messages from about the last 24 hours. For each message it requests the sender, subject, read or unread status, received time and Outlook's short text preview. It does not request full message bodies or attachments.</p>
+    <p><strong>Outlook calendar.</strong> The App reads today's events on the account's default calendar: title, start and end time, whether it is an all-day event, and location. The App asks Microsoft only for these fields.</p>
+    <p>The <code>Mail.Read</code> permission is broader than what the App does. Microsoft's permission technically allows reading any message; the limits above are enforced by the App's own code, not by Microsoft. The <code>User.Read</code> permission is requested for sign-in; the App does not use it to read profile information.</p>
     <h2>4. How the data is used</h2>
-    <p>Google user data is used only to build the operator's own daily briefing. It is not used for advertising, is not sold, and is not transferred to data brokers, advertising platforms or information resellers. It is not used to determine creditworthiness or for lending, and it is not used to train artificial intelligence or machine learning models.</p>
-    <p>If a summarizer is used, it is designed to run on the operator's own computer and to receive the sender, subject and preview of a message. The operator does not send Google user data to cloud AI services; doing so would require changing this policy first.</p>
+    <p>Google and Microsoft user data is used only to build the operator's own daily briefing. It is not used for advertising, is not sold, and is not transferred to data brokers, advertising platforms or information resellers. It is not used to determine creditworthiness or for lending, and it is not used to train artificial intelligence or machine learning models.</p>
+    <p>If a summarizer is used, it is designed to run on the operator's own computer and to receive the sender, subject and preview of a message. The operator does not send Google or Microsoft user data to cloud AI services; doing so would require changing this policy first.</p>
     <p>The operator intends the App's use and transfer of information received from Google APIs to adhere to the Google API Services User Data Policy, including its Limited Use requirements, and to stay within the practices described in this policy. This is the operator's statement of intent; Google has not reviewed or approved the App.</p>
+    <p>For Microsoft user data the operator applies the same restrictions as a commitment of its own. Microsoft has not reviewed or approved the App.</p>
     <h2>5. Where data is processed and stored</h2>
     <ul>
-    <li>Processing is designed to happen on a computer owned and controlled by the operator. The App fetches data from Google over HTTPS and sends its sign-in credentials only to Google.</li>
+    <li>Processing is designed to happen on a computer owned and controlled by the operator. The App fetches data from Google and Microsoft over HTTPS and sends each account's sign-in credentials only to that account's provider (Google or Microsoft).</li>
     <li>Google sign-in tokens are stored as files in a folder on that computer. Windows permissions on the folder are limited to the operator's user account, Windows administrators and the system. They are not stored in cloud-synced folders, source-code repositories or documents.</li>
+    <li>Microsoft sign-in information is kept in a separate cache file in the same protected folder. The Microsoft sign-in library maintains this file. It contains an OAuth refresh token, may contain short-lived access tokens, and may also contain account information such as the signed-in account name. The App does not encrypt this file and does not isolate it from other programs: any program running under the operator's own Windows account, and anyone with administrative access to the computer, could read it. It is not stored in cloud-synced folders, source-code repositories or documents.</li>
     <li>The App is designed not to store email or calendar content in a database or cloud service. It keeps a run log of technical records only (time, duration, counts, success or failure and error type) that is designed to contain no senders, subjects or message text.</li>
     <li><strong>Not yet verified:</strong> the App writes its briefing to its standard output. How the scheduler or program that runs the App captures, logs or keeps that output has not yet been checked, so copies of the briefing text could exist in a scheduler or system log on the operator's computer. The operator will check this before the App is run on real data.</li>
     </ul>
-    <p><strong>Limits you should know about.</strong> The token files are not separately encrypted by the App. Any program running under the operator's own Windows account, and anyone with administrative access to the computer, could read them. This policy makes no claim about disk encryption or about protection against malware on the computer. No system is perfectly secure.</p>
+    <p><strong>Limits you should know about.</strong> The token files and the Microsoft cache file are not separately encrypted by the App. Any program running under the operator's own Windows account, and anyone with administrative access to the computer, could read them. This policy makes no claim about disk encryption or about protection against malware on the computer. No system is perfectly secure.</p>
     <h2>6. Telegram delivery</h2>
     <p>The daily summary contains information taken from the operator's email and calendar. It is planned to be sent to the operator's own private Telegram chat, through a Telegram bot controlled by the operator, so that it can be read on the operator's phone. This is the only planned transfer of Google user data off the operator's computer.</p>
     <p><strong>What the message is designed to contain.</strong></p>
@@ -134,22 +148,24 @@ h1,h2,h3{font-weight:650;line-height:1.2;letter-spacing:-0.2px;color:var(--text)
     <h2>7. Retention</h2>
     <ul>
     <li>Message and event content: the App is designed to hold it only in memory while it builds the summary and not to save it itself. Copies may remain in places the App does not control: the Telegram chat (until the operator deletes them) and, until verified otherwise, any log kept by whatever runs the App (see Section 5).</li>
-    <li>Sign-in tokens: kept until the operator deletes them or revokes access.</li>
+    <li>Google sign-in token files: remain on the operator's computer until the operator deletes them. Revoking the App's access in the Google Account does not automatically delete these local files.</li>
+    <li>Microsoft sign-in cache: remains on the operator's computer until the operator deletes it. Revoking the App's authorization in the Microsoft account does not automatically delete this local file.</li>
     <li>Run log: kept on the operator's computer until deleted.</li>
     </ul>
     <h2>8. Deletion and revoking access</h2>
     <ol>
     <li>Revoke the App's access in the Google Account: open <a href="https://myaccount.google.com/connections" rel="noopener">https://myaccount.google.com/connections</a>, select the App, and choose "Remove access". After revocation the App cannot read the account.</li>
-    <li>Delete the token files on the computer.</li>
+    <li>Revoke the App's access in the Microsoft account: sign in to the Microsoft account, open <a href="https://account.live.com/consent/Manage" rel="noopener">https://account.live.com/consent/Manage</a>, find "Sullivan Tech Daily Briefing" and remove its access. Microsoft may move this page. After revocation the App should no longer be able to read the account, but the local cache file remains until it is deleted.</li>
+    <li>Delete the Google token files and the Microsoft sign-in cache file on the computer.</li>
     <li>Delete the briefing messages from the Telegram chat.</li>
     <li>Delete the run log and any scheduler or system log that holds briefing output.</li>
-    <li>To disable the App entirely, delete its Google Cloud OAuth client or project.</li>
+    <li>To disable the App entirely, delete its Google Cloud OAuth client or project and its Microsoft app registration.</li>
     </ol>
     <p>Questions: sullivantechnologiesai@gmail.com.</p>
     <h2>9. Security</h2>
-    <p>The operator takes reasonable steps to protect the App and its data: read-only permissions, local processing, restricted folder permissions for tokens, sending credentials only to Google, and keeping credentials out of cloud storage and source control. See Section 5 for known limits. The operator cannot guarantee absolute security.</p>
+    <p>The operator takes reasonable steps to protect the App and its data: read-only permissions, local processing, restricted folder permissions for tokens, sending credentials only to the account's provider (Google or Microsoft), and keeping credentials out of cloud storage and source control. See Section 5 for known limits. The operator cannot guarantee absolute security.</p>
     <h2>10. Changes</h2>
-    <p>Material changes will be posted here with a new date. Google user data will not be used in a new way until this policy has been updated and, where required, consent has been obtained again.</p>
+    <p>Material changes will be posted here with a new date. Google and Microsoft user data will not be used in a new way until this policy has been updated and, where required, consent has been obtained again.</p>
     <h2>11. Website</h2>
     <p>This policy covers the Daily Briefing App only. The website's contact form is not covered here.</p>
   </div>
