@@ -146,8 +146,14 @@ section{background:#ffffff;border-bottom:1px solid var(--line-soft)}
 .footer-links a:hover{border-color:#4a6491;color:#fff}
 .footer-bottom{width:100%;margin-top:22px;padding-top:16px;border-top:1px solid #1d2a44;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#7c89a3;font-size:12px}
 
+.nav-links a.nav-cta{color:var(--navy)}
+.nav-links a.nav-cta:hover{color:var(--navy)}
 @media (max-width:760px){
-  .nav-links{display:none}
+  .header-inner{flex-wrap:wrap;justify-content:center;padding:12px 16px}
+  .nav-links{width:100%;justify-content:center;flex-wrap:wrap;gap:2px 14px}
+  .nav-links a:not([href="/demo/"]):not(.nav-cta){display:none}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  .nav-links a.nav-cta{padding:0 17px}
   .hero{padding:42px 0 36px}
   .hero h1{font-size:31px}
   .hero-sub{font-size:16px}
@@ -174,6 +180,7 @@ section{background:#ffffff;border-bottom:1px solid var(--line-soft)}
     <nav class="nav-links" aria-label="Primary">
       <a href="#what">What we do</a>
       <a href="#how">How it works</a>
+      <a href="/demo/">Try a demo</a>
       <a href="#about">About</a>
       <a href="#contact" class="nav-cta">Talk to us</a>
     </nav>
